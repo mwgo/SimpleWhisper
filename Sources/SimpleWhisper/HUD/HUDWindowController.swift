@@ -208,6 +208,8 @@ final class HUDWindowController: NSObject {
 
     private func orderOut() {
         panel.orderOut(nil)
+        // The busy stages animate continuously, even in a hidden panel.
+        model.stage = .message
         panel.acceptsKey = false
         panel.onEscape = nil
         model.liveEditor = nil
